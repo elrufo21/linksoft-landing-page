@@ -1,0 +1,18 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+import type { Application } from "@/data/applications";
+import ApplicationHeader from "@/components/section/ApplicationHeader.astro";
+
+interface Props {
+  application: Application;
+}
+
+const { application } = Astro.props;
+---
+
+<BaseLayout title={application.seoTitle} description={application.description}>
+  <ApplicationHeader slot="header" applicationName={application.name} />
+
+  <slot />
+</BaseLayout>

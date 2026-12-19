@@ -1,0 +1,32 @@
+---
+import ApplicationLayout from "@/layouts/ApplicationLayout.astro";
+
+import ApplicationHero from "@/components/applications/ApplicationHero.astro";
+import ApplicationVideo from "@/components/applications/ApplicationVideo.astro";
+
+import { applications } from "@/data/applications";
+import type { Application } from "@/data/applications";
+
+export function getStaticPaths() {
+  return applications.map((application) => ({
+    params: {
+      slug: application.slug,
+    },
+    props: {
+      application,
+    },
+  }));
+}
+
+interface Props {
+  application: Application;
+}
+
+const { application } = Astro.props;
+---
+
+<ApplicationLayout application={application}>
+  <ApplicationHero application={application} />
+
+  <ApplicationVideo application={application} />
+</ApplicationLayout>

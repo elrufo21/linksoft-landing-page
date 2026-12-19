@@ -1,0 +1,43 @@
+---
+import type { Application } from "@/data/applications";
+
+interface Props {
+  application: Application;
+}
+
+const { application } = Astro.props;
+---
+
+<section
+  id="video"
+  class="relative isolate scroll-mt-16 overflow-hidden
+         px-6 pb-24 pt-12"
+>
+  <!-- Fondo curvo -->
+  <div
+    aria-hidden="true"
+    class="absolute left-1/2 top-[25%] -z-10
+           h-[200%] w-[160%] -translate-x-1/2
+           rounded-t-[50%] bg-surface"
+  ></div>
+
+  <!-- Video -->
+  <div class="relative mx-auto max-w-5xl">
+    <div
+      class="overflow-hidden rounded-xl bg-white
+                shadow-xl shadow-sky-200/30"
+    >
+      <video
+        class="aspect-video w-full object-contain"
+        controls
+        playsinline
+        preload="none"
+        poster={application.poster}
+        aria-label={`Demostración de ${application.name}`}
+      >
+        <source src={application.video} type="video/mp4" />
+        Tu navegador no admite la reproducción de video.
+      </video>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,73 @@
+---
+const year = new Date().getFullYear();
+
+const columns = [
+  {
+    title: "Producto",
+    links: [
+      { label: "Aplicaciones", href: "/#aplicaciones" },
+      { label: "Funcionalidades", href: "/#soluciones" },
+      { label: "Precios", href: "/#precios" },
+    ],
+  },
+  {
+    title: "Servicios",
+    links: [
+      { label: "Soporte", href: "/soporte" },
+      { label: "Capacitación", href: "/capacitacion" },
+      { label: "Implementación", href: "/implementacion" },
+    ],
+  },
+  {
+    title: "Empresa",
+    links: [
+      { label: "Nosotros", href: "/nosotros" },
+      { label: "Contacto", href: "/contacto" },
+      { label: "Privacidad", href: "/privacidad" },
+    ],
+  },
+];
+---
+
+<footer class="bg-footer text-gray-400">
+  <div class="mx-auto max-w-7xl px-6 py-12">
+    <a
+      href="/"
+      class="mb-12 block text-center
+             text-4xl font-bold text-white"
+    >
+      LinkSoft
+    </a>
+
+    <div class="grid grid-cols-2 gap-10 lg:grid-cols-5">
+      {columns.map((column) => (
+        <div>
+          <h2 class="mb-4 text-lg font-semibold text-white">{column.title}</h2>
+
+          <ul class="space-y-2 text-sm">
+            {column.links.map((link) => (
+              <li>
+                <a href={link.href} class="transition-colors hover:text-white">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+
+      <div class="col-span-2">
+        <h2 class="mb-4 text-lg font-semibold text-white">Sobre nuestro ERP</h2>
+
+        <p class="border-t border-gray-600 pt-5 text-sm leading-relaxed">
+          Nuestro ERP integra las herramientas que tu empresa necesita para
+          gestionar sus operaciones desde una sola plataforma.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-black/20 px-6 py-5 text-center text-sm">
+    © {year} LinkSoft. Todos los derechos reservados.
+  </div>
+</footer>

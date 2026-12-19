@@ -1,0 +1,55 @@
+---
+import Button from "@/components/ui/Button.astro";
+---
+
+<section
+  class="relative overflow-hidden bg-white
+                px-6 pb-28 pt-12 md:pt-16"
+>
+  <div class="mx-auto max-w-5xl text-center">
+    <h1
+      class="font-handwriting text-5xl font-bold
+               leading-tight text-ink
+               md:text-7xl lg:text-8xl"
+    >
+      Gestiona todo tu negocio en
+      <span class="relative isolate inline-block">
+        <span
+          aria-hidden="true"
+          class="absolute inset-x-0 bottom-2 top-3
+                 -z-10 -rotate-2 rounded-3xl bg-accent"
+        ></span>
+        un solo software.
+      </span>
+    </h1>
+
+    <p
+      class="mt-6 font-handwriting text-3xl
+              font-bold text-ink md:text-5xl"
+    >
+      ¡Sencillo, eficiente y a
+      <span class="relative inline-block">
+        buen precio
+        <span
+          aria-hidden="true"
+          class="absolute inset-x-0 -bottom-1
+                 h-2 -rotate-2 rounded-full bg-sky-400"
+        ></span>
+      </span>
+      !
+    </p>
+
+    <div
+      class="mt-10 flex flex-col items-center
+                justify-center gap-4 sm:flex-row"
+    >
+      <Button href="/demo" size="lg">
+        Comienza ahora
+      </Button>
+
+      <Button href="/contacto" variant="secondary" size="lg">
+        Contacta a un asesor
+      </Button>
+    </div>
+  </div>
+</section>

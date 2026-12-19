@@ -1,0 +1,36 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  icon: string;
+  href: string;
+}
+
+const { title, description, icon, href } = Astro.props;
+---
+
+<a
+  href={href}
+  class="group flex items-center gap-4
+         rounded-lg bg-surface p-4
+         transition-colors hover:bg-gray-200"
+>
+  <img
+    src={icon}
+    alt=""
+    width="56"
+    height="56"
+    class="size-14 shrink-0 object-contain"
+  />
+
+  <div>
+    <h3
+      class="font-semibold text-ink
+               group-hover:text-primary"
+    >
+      {title}
+    </h3>
+
+    <p class="mt-1 text-sm leading-relaxed text-gray-500">{description}</p>
+  </div>
+</a>

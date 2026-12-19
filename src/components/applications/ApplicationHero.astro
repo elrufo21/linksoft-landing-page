@@ -1,0 +1,44 @@
+---
+import Button from "@/components/ui/Button.astro";
+import type { Application } from "@/data/applications";
+
+interface Props {
+  application: Application;
+}
+
+const { application } = Astro.props;
+---
+
+<section id="resumen" class="scroll-mt-16 bg-white px-6 pb-12 pt-16 md:pt-20">
+  <div class="mx-auto max-w-5xl text-center">
+    <h1
+      class="font-handwriting text-5xl font-bold
+               leading-tight md:text-7xl lg:text-8xl"
+    >
+      {application.title}
+
+      <span class="text-teal-500">{application.highlight}</span>
+    </h1>
+
+    <p
+      class="mx-auto mt-6 max-w-4xl
+              text-lg leading-relaxed text-gray-600
+              md:text-2xl"
+    >
+      {application.description}
+    </p>
+
+    <div
+      class="mt-10 flex flex-col items-center
+                justify-center gap-4 sm:flex-row"
+    >
+      <Button href="/demo" size="lg">
+        Comienza ahora
+      </Button>
+
+      <Button href="/contacto" variant="secondary" size="lg">
+        Contacta a un consultor
+      </Button>
+    </div>
+  </div>
+</section>

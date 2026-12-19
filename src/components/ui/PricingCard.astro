@@ -1,0 +1,87 @@
+---
+import Button from "@/components/ui/Button.astro";
+import type { PricingPlan } from "@/data/pricing";
+
+interface Props {
+  plan: PricingPlan;
+}
+
+const { plan } = Astro.props;
+
+const [integer, decimal] = plan.annualPrice.toFixed(2).split(".");
+---
+
+<article
+  data-pricing-card
+  data-annual={plan.annualPrice}
+  data-monthly={plan.monthlyPrice}
+  style={`--plan-color: ${plan.color}`}
+  class="flex flex-col rounded-b-lg border-t-[7px]
+         border-[var(--plan-color)] bg-white p-6
+         shadow-xl shadow-black/10"
+>
+  <!-- Nombre del plan -->
+
+  <h2 class="text-2xl font-bold lg:text-3xl">{plan.name}</h2>
+
+  <!-- Precio -->
+
+  <div
+    class="mt-5 flex items-start
+              text-[var(--plan-color)]"
+  >
+    <span class="mt-1 text-3xl font-bold">$</span>
+
+    <span
+      data-price-integer
+      class="text-7xl font-bold leading-none
+             tracking-tight"
+    >
+      {integer}
+    </span>
+
+    <div class="ml-1">
+      <span
+        data-price-decimal
+        class:list={["text-3xl font-bold", plan.annualPrice === 0 && "hidden"]}
+      >
+        .{decimal}
+      </span>
+
+      {plan.annualPrice > 0 && (
+        <p class="mt-1 text-xs text-gray-600">por usuario al mes</p>
+      )}
+    </div>
+  </div>
+
+  <!-- Características -->
+
+  <ul
+    class="mt-8 min-h-44 space-y-3
+             text-sm text-gray-800"
+  >
+    {plan.features.map((feature, index) => (
+      <li class:list={[index === 0 && "font-semibold"]}>{feature}</li>
+    ))}
+  </ul>
+
+  <!-- Botones -->
+
+  <div class="mt-6 flex flex-col gap-4">
+    <Button href={plan.buttonHref} size="lg" class="w-full py-6 uppercase">
+      {plan.buttonText}
+    </Button>
+
+    {plan.freeTrial && (
+      <Button
+        href="/demo"
+        variant="secondary"
+        size="lg"
+        class="w-full border border-gray-200
+               py-6 uppercase"
+      >
+        Pruébalo gratis
+      </Button>
+    )}
+  </div>
+</article>

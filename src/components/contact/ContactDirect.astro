@@ -1,0 +1,50 @@
+---
+import ContactCard from "@/components/contact/ContactCard.astro";
+
+import { contactInfo, contactServices } from "@/data/contact";
+---
+
+<aside>
+  <h2 class="text-4xl font-bold tracking-tight md:text-5xl">
+    Contactos directos
+  </h2>
+
+  <p class="mt-4 text-gray-500">Llama o agenda una videollamada</p>
+
+  <div class="mt-5 space-y-2 text-sm text-gray-700">
+    {contactInfo.phone && (
+      <a href={`tel:${contactInfo.phone}`} class="block hover:text-primary">
+        Teléfono: {contactInfo.phone}
+      </a>
+    )}
+
+    {contactInfo.whatsapp && (
+      <a
+        href={`https://wa.me/${contactInfo.whatsapp}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="block hover:text-primary"
+      >
+        Escríbenos por WhatsApp
+      </a>
+    )}
+
+    {contactInfo.email && (
+      <a href={`mailto:${contactInfo.email}`} class="block hover:text-primary">
+        {contactInfo.email}
+      </a>
+    )}
+  </div>
+
+  <div class="mt-6 space-y-3">
+    {contactServices.map((service, index) => (
+      <>
+        {index === contactServices.length - 1 && (
+          <hr class="mx-auto my-5 w-1/2 border-gray-200" />
+        )}
+
+        <ContactCard {...service} />
+      </>
+    ))}
+  </div>
+</aside>

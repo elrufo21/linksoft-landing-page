@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  /* Typography */
+  --font-sans: "Inter Variable", sans-serif;
+  --font-handwriting: "Caveat Variable", cursive;
+
+  /* Colors */
+  --color-primary: #714b67;
+  --color-primary-dark: #583b50;
+  --color-accent: #ffb52e;
+  --color-surface: #f1f2f4;
+  --color-footer: #242632;
+  --color-ink: #171923;
+}
