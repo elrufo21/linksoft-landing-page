@@ -8,7 +8,7 @@ export interface Application {
   highlight: string;
   description: string;
   seoTitle: string;
-  video: string;
+  youtubeId: string;
   poster: string;
 }
 
@@ -28,7 +28,7 @@ export const applications: Application[] = [
 
     seoTitle: "Contactos en S7 | LinkSoft",
 
-    video: "/videos/contactos.mp4",
+    youtubeId: "QGcpONNTdYM",
     poster: "/images/modules/contacts.png",
   },
   {
@@ -46,7 +46,7 @@ export const applications: Application[] = [
 
     seoTitle: "Inventario en S7 | LinkSoft",
 
-    video: "/videos/inventario.mp4",
+    youtubeId: "QGcpONNTdYM",
     poster: "/images/modules/inventory.png",
   },
   {
@@ -64,7 +64,7 @@ export const applications: Application[] = [
 
     seoTitle: "Ventas en S7 | LinkSoft",
 
-    video: "/videos/ventas.mp4",
+    youtubeId: "QGcpONNTdYM",
     poster: "/images/modules/sales.png",
   },
   {
@@ -82,7 +82,7 @@ export const applications: Application[] = [
 
     seoTitle: "POS en S7 | LinkSoft",
 
-    video: "/videos/pos.mp4",
+    youtubeId: "QGcpONNTdYM",
     poster: "/images/modules/POS.png",
   },
   {
@@ -100,7 +100,7 @@ export const applications: Application[] = [
 
     seoTitle: "Facturación electrónica en S7 | LinkSoft",
 
-    video: "/videos/facturacion.mp4",
+    youtubeId: "QGcpONNTdYM",
     poster: "/images/modules/invoicing.png",
   },
   {
@@ -118,7 +118,7 @@ export const applications: Application[] = [
 
     seoTitle: "Contabilidad en S7 | LinkSoft",
 
-    video: "/videos/contabilidad.mp4",
+    youtubeId: "QGcpONNTdYM",
     poster: "/images/modules/accounting.png",
   },
   {
@@ -136,7 +136,7 @@ export const applications: Application[] = [
 
     seoTitle: "Tableros en S7 | LinkSoft",
 
-    video: "/videos/tableros.mp4",
+    youtubeId: "QGcpONNTdYM",
     poster: "/images/modules/tableros.png",
   },
   {
@@ -154,7 +154,7 @@ export const applications: Application[] = [
 
     seoTitle: "Ajustes en S7 | LinkSoft",
 
-    video: "/videos/ajustes.mp4",
+    youtubeId: "QGcpONNTdYM",
     poster: "/images/modules/settings.png",
   },
 ];

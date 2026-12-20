@@ -21,23 +21,135 @@ const { application } = Astro.props;
            rounded-t-[50%] bg-surface"
   ></div>
 
-  <!-- Video -->
-  <div class="relative mx-auto max-w-5xl">
+  <!-- Vista previa del video -->
+  <div class="relative mx-auto max-w-[1068px]">
     <div
-      class="overflow-hidden rounded-xl bg-white
-                shadow-xl shadow-sky-200/30"
+      class="rounded-lg bg-white p-3
+                shadow-[0_0.75rem_1.5rem_rgba(27,182,249,0.1)]"
     >
-      <video
-        class="aspect-video w-full object-contain"
-        controls
-        playsinline
-        preload="none"
-        poster={application.poster}
-        aria-label={`Demostración de ${application.name}`}
+      <button
+        type="button"
+        data-video-trigger
+        data-youtube-id={application.youtubeId}
+        aria-label={`Reproducir video demostrativo de ${application.name}`}
+        class="group relative block aspect-video w-full cursor-pointer
+               overflow-hidden rounded bg-surface
+               focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
-        <source src={application.video} type="video/mp4" />
-        Tu navegador no admite la reproducción de video.
-      </video>
+        <img
+          src={application.poster}
+          alt={`Vista previa de ${application.name}`}
+          class="size-full object-contain p-10 transition-transform duration-300 group-hover:scale-[1.02]"
+        />
+
+        <!-- Botón de reproducción estilo Odoo -->
+        <span
+          aria-hidden="true"
+          class="absolute left-1/2 top-1/2 flex size-20
+                 -translate-x-1/2 -translate-y-1/2 items-center justify-center
+                 rounded-full bg-white text-coral
+                 shadow-[0_0_0_1rem_rgba(255,255,255,0.5),0_1rem_3rem_rgba(0,0,0,0.175)]
+                 transition-transform duration-300 group-hover:scale-110"
+        >
+          <svg class="ml-1 size-8" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal de YouTube -->
+  <div
+    data-video-modal
+    role="dialog"
+    aria-modal="true"
+    aria-label={`Video demostrativo de ${application.name}`}
+    aria-hidden="true"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 sm:p-6"
+  >
+    <div class="relative w-full max-w-[1140px]">
+      <div class="mb-3 flex justify-end">
+        <button
+          type="button"
+          data-video-close
+          aria-label="Cerrar video"
+          class="flex size-12 cursor-pointer items-center justify-center
+                 rounded-full bg-white text-ink shadow-lg
+                 transition-transform hover:scale-105
+                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          <svg
+            class="size-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.25"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="aspect-video w-full overflow-hidden bg-black shadow-2xl">
+        <iframe
+          data-video-iframe
+          class="size-full border-0"
+          title={`Demostración de ${application.name}`}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
     </div>
   </div>
 </section>
+
+<script>
+  const trigger = document.querySelector<HTMLButtonElement>("[data-video-trigger]");
+  const modal = document.querySelector<HTMLElement>("[data-video-modal]");
+  const closeBtn = document.querySelector<HTMLButtonElement>("[data-video-close]");
+  const iframe = document.querySelector<HTMLIFrameElement>("[data-video-iframe]");
+
+  function openModal() {
+    if (!trigger || !modal || !iframe) return;
+    const youtubeId = trigger.dataset.youtubeId;
+    if (!youtubeId) return;
+
+    iframe.src = `https://www.youtube.com/embed/${youtubeId}?autoplay=1&rel=0`;
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("overflow-hidden");
+    closeBtn?.focus();
+  }
+
+  function closeModal() {
+    if (!modal || !iframe) return;
+
+    iframe.src = "";
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("overflow-hidden");
+    trigger?.focus();
+  }
+
+  trigger?.addEventListener("click", openModal);
+  closeBtn?.addEventListener("click", closeModal);
+
+  modal?.addEventListener("click", (event) => {
+    if (event.target === modal) {
+      closeModal();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && modal && !modal.classList.contains("hidden")) {
+      closeModal();
+    }
+  });
+</script>

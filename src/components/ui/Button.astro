@@ -15,21 +15,21 @@ const {
 
 const variants = {
   primary: "bg-primary text-white hover:bg-primary-dark",
-  secondary: "bg-surface text-primary hover:bg-gray-200",
+  secondary: "bg-surface text-primary hover:bg-surface-hover",
 };
 
 const sizes = {
-  sm: "px-4 py-2 text-sm",
-  md: "px-6 py-3 text-sm",
-  lg: "px-8 py-4 text-base",
+  sm: "rounded-[0.3rem] px-4 py-2 text-xs",
+  md: "rounded-[0.4rem] px-6 py-3 text-base",
+  lg: "rounded-lg px-8 py-4 text-lg",
 };
 ---
 
 <a
   href={href}
   class:list={[
-    "inline-flex items-center justify-center",
-    "rounded-md font-semibold transition-colors",
+    "inline-flex items-center justify-center leading-normal",
+    "font-semibold transition-colors",
     variants[variant],
     sizes[size],
     className,

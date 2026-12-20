@@ -4,28 +4,27 @@ import Button from "@/components/ui/Button.astro";
 
 <section
   class="relative overflow-hidden bg-white
-                px-6 pb-28 pt-12 md:pt-16"
+                px-6 pb-16 pt-12"
 >
   <div class="mx-auto max-w-5xl text-center">
     <h1
-      class="font-handwriting text-5xl font-bold
-               leading-tight text-ink
-               md:text-7xl lg:text-8xl"
+      class="font-handwriting text-[clamp(2.8rem,1.675rem+5.1vw,5.5rem)] font-bold
+               leading-none text-ink"
     >
       Gestiona todo tu negocio en
-      <span class="relative isolate inline-block">
+      <span class="relative isolate inline-block px-2">
         <span
           aria-hidden="true"
-          class="absolute inset-x-0 bottom-2 top-3
-                 -z-10 -rotate-2 rounded-3xl bg-accent"
+          class="absolute inset-x-0 bottom-1 top-2
+                 -z-10 -rotate-1 rounded-2xl bg-accent"
         ></span>
         un solo software.
       </span>
     </h1>
 
-    <p
-      class="mt-6 font-handwriting text-3xl
-              font-bold text-ink md:text-5xl"
+    <h2
+      class="mb-12 mt-6 font-handwriting text-[clamp(2.1rem,1.525rem+3.3vw,4rem)]
+              font-bold leading-none text-ink"
     >
       ¡Sencillo, eficiente y a
       <span class="relative inline-block">
@@ -33,21 +32,21 @@ import Button from "@/components/ui/Button.astro";
         <span
           aria-hidden="true"
           class="absolute inset-x-0 -bottom-1
-                 h-2 -rotate-2 rounded-full bg-sky-400"
+                 h-2 -rotate-1 rounded-full bg-sky"
         ></span>
       </span>
       !
-    </p>
+    </h2>
 
     <div
-      class="mt-10 flex flex-col items-center
+      class="flex flex-col items-center
                 justify-center gap-4 sm:flex-row"
     >
-      <Button href="/demo" size="lg">
+      <Button href="/demo" size="md">
         Comienza ahora
       </Button>
 
-      <Button href="/contacto" variant="secondary" size="lg">
+      <Button href="/contacto" variant="secondary" size="md">
         Contacta a un asesor
       </Button>
     </div>
