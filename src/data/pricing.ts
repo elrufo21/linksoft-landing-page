@@ -46,8 +46,8 @@ export const pricingPlans: PricingPlan[] = [
   {
     id: "custom",
     name: "Total",
-    annualPrice: 230.00,
-    monthlyPrice: 250.00,
+    annualPrice: 180.00,
+    monthlyPrice: 200.00,
     color: "#00bfa9",
 
     features: [
