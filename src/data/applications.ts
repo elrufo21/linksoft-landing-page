@@ -92,8 +92,8 @@ export const applications: Application[] = [
     icon: "/images/modules/invoicing.png",
     href: "/aplicaciones/facturacion",
 
-    title: "Facturación electrónica",
-    highlight: "en S7",
+    title: "Facturación",
+    highlight: "electrónica",
 
     description:
       "Emite facturas, boletas y comprobantes electrónicos de forma rápida y segura, cumpliendo con la normativa vigente.",
@@ -103,24 +103,24 @@ export const applications: Application[] = [
     youtubeId: "QGcpONNTdYM",
     poster: "/images/modules/invoicing.png",
   },
-  {
-    id: "accounting",
-    slug: "contabilidad",
-    name: "Contabilidad",
-    icon: "/images/modules/accounting.png",
-    href: "/aplicaciones/contabilidad",
+  // {
+  //   id: "accounting",
+  //   slug: "contabilidad",
+  //   name: "Contabilidad",
+  //   icon: "/images/modules/accounting.png",
+  //   href: "/aplicaciones/contabilidad",
 
-    title: "Lleva tu contabilidad",
-    highlight: "al día en S7",
+  //   title: "Lleva tu contabilidad",
+  //   highlight: "al día en S7",
 
-    description:
-      "Registra tus movimientos contables, cuentas por cobrar y por pagar con reportes claros para una mejor toma de decisiones.",
+  //   description:
+  //     "Registra tus movimientos contables, cuentas por cobrar y por pagar con reportes claros para una mejor toma de decisiones.",
 
-    seoTitle: "Contabilidad en S7 | LinkSoft",
+  //   seoTitle: "Contabilidad en S7 | LinkSoft",
 
-    youtubeId: "QGcpONNTdYM",
-    poster: "/images/modules/accounting.png",
-  },
+  //   youtubeId: "QGcpONNTdYM",
+  //   poster: "/images/modules/accounting.png",
+  // },
   {
     id: "dashboards",
     slug: "tableros",

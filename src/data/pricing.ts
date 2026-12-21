@@ -13,12 +13,15 @@ export interface PricingPlan {
 export const pricingPlans: PricingPlan[] = [
   {
     id: "basic",
-    name: "Una aplicación gratis",
+    name: "Gratuito",
     annualPrice: 0,
     monthlyPrice: 0,
     color: "#18afe2",
 
-    features: ["Una aplicación sin límite de usuarios", "Acceso en línea"],
+    features: [
+      "Todas las aplicaciones",
+      "Acceso solo por 10 días",
+    ],
 
     buttonText: "Comienza ahora",
     buttonHref: "/demo",
@@ -26,15 +29,14 @@ export const pricingPlans: PricingPlan[] = [
   },
   {
     id: "standard",
-    name: "Estándar",
-    annualPrice: 7.25,
-    monthlyPrice: 8.95,
+    name: "Esencial",
+    annualPrice: 130.00,
+    monthlyPrice: 150.00,
     color: "#fa777e",
 
     features: [
-      "Todas las aplicaciones",
-      "Acceso en línea",
-      "Actualizaciones incluidas",
+      "Aplicaciones",
+      "Ventas, Facturación, POS",
     ],
 
     buttonText: "Compra ahora",
@@ -43,17 +45,15 @@ export const pricingPlans: PricingPlan[] = [
   },
   {
     id: "custom",
-    name: "Personalizado",
-    annualPrice: 13.4,
-    monthlyPrice: 16.4,
+    name: "Total",
+    annualPrice: 230.00,
+    monthlyPrice: 250.00,
     color: "#00bfa9",
 
     features: [
       "Todas las aplicaciones",
-      "Acceso en línea",
-      "Personalización del sistema",
+      "Inventario, Ventas, Facturación, POS",
       "Multiempresa",
-      "API externa",
     ],
 
     buttonText: "Compra ahora",

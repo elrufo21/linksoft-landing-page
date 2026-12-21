@@ -30,7 +30,7 @@ const [integer, decimal] = plan.annualPrice.toFixed(2).split(".");
     class="mt-5 flex items-start
               text-[var(--plan-color)]"
   >
-    <span class="mt-1 text-3xl font-bold">$</span>
+    <span class="mt-1 text-3xl font-bold">S/.</span>
 
     <span
       data-price-integer
@@ -48,8 +48,9 @@ const [integer, decimal] = plan.annualPrice.toFixed(2).split(".");
         .{decimal}
       </span>
 
+      <!-- <p class="mt-1 text-xs text-gray-600">por usuario al mes</p> -->
       {plan.annualPrice > 0 && (
-        <p class="mt-1 text-xs text-gray-600">por usuario al mes</p>
+        <p class="mt-1 text-xs text-gray-600">por 3 usuarios al mes</p>
       )}
     </div>
   </div>
