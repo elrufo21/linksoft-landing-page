@@ -58,55 +58,55 @@ const { application } = Astro.props;
       </button>
     </div>
   </div>
+</section>
 
-  <!-- Modal de YouTube -->
-  <div
-    data-video-modal
-    role="dialog"
-    aria-modal="true"
-    aria-label={`Video demostrativo de ${application.name}`}
-    aria-hidden="true"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 sm:p-6"
-  >
-    <div class="relative w-full max-w-[1140px]">
-      <div class="mb-3 flex justify-end">
-        <button
-          type="button"
-          data-video-close
-          aria-label="Cerrar video"
-          class="flex size-12 cursor-pointer items-center justify-center
-                 rounded-full bg-white text-ink shadow-lg
-                 transition-transform hover:scale-105
-                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+<!-- Modal de YouTube -->
+<div
+  data-video-modal
+  role="dialog"
+  aria-modal="true"
+  aria-label={`Video demostrativo de ${application.name}`}
+  aria-hidden="true"
+  class="fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto bg-black/50 p-4 sm:p-6"
+>
+  <div class="relative my-auto w-full max-w-[1140px]">
+    <div class="mb-3 flex justify-end">
+      <button
+        type="button"
+        data-video-close
+        aria-label="Cerrar video"
+        class="flex size-12 cursor-pointer items-center justify-center
+               rounded-full bg-white text-ink shadow-lg
+               transition-transform hover:scale-105
+               focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      >
+        <svg
+          class="size-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.25"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
         >
-          <svg
-            class="size-5"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.25"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
-      </div>
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
 
-      <div class="aspect-video w-full overflow-hidden bg-black shadow-2xl">
-        <iframe
-          data-video-iframe
-          class="size-full border-0"
-          title={`Demostración de ${application.name}`}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen
-        ></iframe>
-      </div>
+    <div class="aspect-video w-full overflow-hidden bg-black shadow-2xl">
+      <iframe
+        data-video-iframe
+        class="size-full border-0"
+        title={`Demostración de ${application.name}`}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+      ></iframe>
     </div>
   </div>
-</section>
+</div>
 
 <script>
   const trigger = document.querySelector<HTMLButtonElement>("[data-video-trigger]");

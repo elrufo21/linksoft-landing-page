@@ -26,7 +26,7 @@ export const applications: Application[] = [
     description:
       "Centraliza la información de tus clientes y proveedores en un solo directorio. Mantén sus datos fiscales y comerciales siempre actualizados.",
 
-    seoTitle: "Contactos en S7 | LinkSoft",
+    seoTitle: "Contactos en S7 | S7",
 
     youtubeId: "QGcpONNTdYM",
     poster: "/images/modules/contacts.png",
@@ -44,7 +44,7 @@ export const applications: Application[] = [
     description:
       "Gestiona tus productos, almacenes y movimientos de stock desde una plataforma centralizada.",
 
-    seoTitle: "Inventario en S7 | LinkSoft",
+    seoTitle: "Inventario en S7 | S7",
 
     youtubeId: "QGcpONNTdYM",
     poster: "/images/modules/inventory.png",
@@ -62,7 +62,7 @@ export const applications: Application[] = [
     description:
       "Administra tus cotizaciones, pedidos y clientes desde una sola plataforma. Simplifica tus procesos comerciales y controla tus ventas en tiempo real.",
 
-    seoTitle: "Ventas en S7 | LinkSoft",
+    seoTitle: "Ventas en S7 | S7",
 
     youtubeId: "QGcpONNTdYM",
     poster: "/images/modules/sales.png",
@@ -80,7 +80,7 @@ export const applications: Application[] = [
     description:
       "Vende rápido desde caja con un POS intuitivo, conectado directamente con tu inventario y facturación electrónica.",
 
-    seoTitle: "POS en S7 | LinkSoft",
+    seoTitle: "POS en S7 | S7",
 
     youtubeId: "QGcpONNTdYM",
     poster: "/images/modules/POS.png",
@@ -98,7 +98,7 @@ export const applications: Application[] = [
     description:
       "Emite facturas, boletas y comprobantes electrónicos de forma rápida y segura, cumpliendo con la normativa vigente.",
 
-    seoTitle: "Facturación electrónica en S7 | LinkSoft",
+    seoTitle: "Facturación electrónica en S7 | S7",
 
     youtubeId: "QGcpONNTdYM",
     poster: "/images/modules/invoicing.png",
@@ -116,7 +116,7 @@ export const applications: Application[] = [
   //   description:
   //     "Registra tus movimientos contables, cuentas por cobrar y por pagar con reportes claros para una mejor toma de decisiones.",
 
-  //   seoTitle: "Contabilidad en S7 | LinkSoft",
+  //   seoTitle: "Contabilidad en S7 | S7",
 
   //   youtubeId: "QGcpONNTdYM",
   //   poster: "/images/modules/accounting.png",
@@ -134,7 +134,7 @@ export const applications: Application[] = [
     description:
       "Visualiza los indicadores clave de tu negocio con gráficos claros y métricas actualizadas al instante.",
 
-    seoTitle: "Tableros en S7 | LinkSoft",
+    seoTitle: "Tableros en S7 | S7",
 
     youtubeId: "QGcpONNTdYM",
     poster: "/images/modules/tableros.png",
@@ -152,7 +152,7 @@ export const applications: Application[] = [
     description:
       "Personaliza usuarios, permisos, sucursales y parámetros generales de S7 según las necesidades de tu negocio.",
 
-    seoTitle: "Ajustes en S7 | LinkSoft",
+    seoTitle: "Ajustes en S7 | S7",
 
     youtubeId: "QGcpONNTdYM",
     poster: "/images/modules/settings.png",
